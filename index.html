@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sub 1:30 Austin Half</title>
+<meta name="claude:search" content="A phone-friendly half marathon training plan app that shows today's run or lift, a week-by-week schedule with check-offs, training paces and race day pacing. Styled like a crisp Swiss timetable in black, white and signal red. Also called a running schedule, race training tracker or workout calendar.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sub 1:30">
+<meta name="theme-color" content="#e4002b">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--grey:light-dark(#767676,#9a9a9a);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f4f4f4,#1a1a1a);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+main{max-width:760px;margin:0 auto;padding:0 16px 48px}
+header{border-top:10px solid var(--red);padding:22px 0 18px}
+h1{font:800 clamp(34px,8vw,52px)/1.02 Archivo;font-stretch:112%;margin:0}
+.sub{color:var(--grey);margin:6px 0 0}
+.count{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.count div{font-size:13px;color:var(--grey)}
+.count b{display:block;font:800 30px/1 Archivo;font-stretch:112%;color:var(--ink)}
+.today{background:var(--ink);color:var(--bg);padding:20px;margin:4px -16px 0}
+.today small{font-size:13px;opacity:.7}
+.today h2{font:800 26px/1.15 Archivo;font-stretch:108%;margin:4px 0 8px}
+.today p{margin:0}
+.today .mi{color:var(--red);font-weight:800}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:3px solid var(--ink);z-index:2;scrollbar-width:none}
+nav button{flex:none;font:600 15px Archivo;padding:10px 14px;min-height:44px;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:0;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav button:focus-visible,.day:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+section{padding-top:18px}
+h3{font:800 22px/1.15 Archivo;font-stretch:108%;margin:8px 0 2px}
+.wk{color:var(--grey);font-size:14px;margin:0 0 10px}
+.bar{height:6px;background:var(--soft);margin:0 0 12px}.bar i{display:block;height:100%;background:var(--red)}
+.day{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.day input{width:24px;height:24px;margin:2px 0 0 10px;accent-color:var(--red)}
+.day .d{font-weight:700;font-size:14px}
+.day .s{font-size:15px}
+.day .m{font:800 18px Archivo;text-align:right;white-space:nowrap}
+.day.rest .m,.day.rest .s{color:var(--grey)}
+.day.key .s b{color:var(--red)}
+.day.done .s,.day.done .m{text-decoration:line-through;opacity:.5}
+.day.now{background:var(--soft);box-shadow:inset 4px 0 0 var(--red)}
+.note{font-size:14px;color:var(--grey);margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--grey);font-weight:600;border-top:3px solid var(--ink)}
+td b{font:800 17px Archivo;white-space:nowrap}
+ul,ol{padding-left:20px}li{margin:6px 0}
+.hidden{display:none}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--grey);font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<header>
+<h1>Sub 1:30 Austin Half</h1>
+<p class="sub">Sun, Feb 14, 2027 · 7 AM · goal 1:29:35, 6:50 per mile</p>
+<div class="count" id="count"></div>
+</header>
+<div class="today" id="today"></div>
+<nav id="nav" aria-label="Sections"></nav>
+<div id="views"></div>
+</main>
+<script>
+{
+const W=[
+{n:"Week 0",t:"Recovery and Saturday 9",r:"Dec 14 to 20",mi:"about 9",days:[
+["2026-12-18","Rest, or 20 to 30 min easy bike",""],
+["2026-12-19","Chill 9 at 8:45 to 9:30, flat, fully conversational. Cut to 6 if legs are heavy or anything aches.","9"],
+["2026-12-20","Rest, walk, mobility",""]],note:"Six days past Dallas on light training: keep Saturday genuinely slow."},
+{n:"Week 1",t:"Rebuild",r:"Dec 21 to 27",mi:"about 21",days:[
+["2026-12-21","HIIT lift (upper body and core)","",1],
+["2026-12-22","Fartlek: 6 x 3 min at 6:40 to 6:45 with 90 sec jog","6"],
+["2026-12-23","HIIT lift (full body, includes legs)","",1],
+["2026-12-24","Easy 5 + 6 strides","5"],
+["2026-12-25","Rest (Christmas)",""],
+["2026-12-26","Long run: 10 easy, last 2 at 7:15 to 7:30","10"],
+["2026-12-27","Rest or easy bike",""]]},
+{n:"Week 2",t:"Pre-trip",r:"Dec 28 to Jan 3",mi:"about 24",days:[
+["2026-12-28","Easy 5 + 6 strides","5"],
+["2026-12-29","Threshold: 3 x 1.5 mi at 6:45 with 2 min jog","8"],
+["2026-12-30","HIIT lift (full body)","",1],
+["2026-12-31","Long run: 11 easy at 8:30 to 9:00","11"],
+["2027-01-01","Travel. No running.",""],
+["2027-01-02","Away. Bodyweight HIIT or rest.","",1],
+["2027-01-03","Away. Walk, rest.",""]]},
+{n:"Week 3",t:"Away",r:"Jan 4 to 10",mi:"no running",days:[
+["2027-01-04","20 to 30 min bodyweight HIIT: split squats, step-ups, single-leg calf raises, lunges, push-ups, planks","",1],
+["2027-01-05","Walk. Rest.",""],
+["2027-01-06","Bodyweight HIIT, or 30 to 45 min bike/rower with 5 x 4 min hard, 2 min easy","",1],
+["2027-01-07","Walk. Rest.",""],
+["2027-01-08","Bodyweight HIIT with light jump squats or skater hops","",1],
+["2027-01-09","Walk a lot",""],
+["2027-01-10","Optional short HIIT, or rest","",1]],note:"Ten days off barely dents aerobic fitness. Legs lose pounding tolerance faster, so next week starts easy."},
+{n:"Week 4",t:"Re-entry",r:"Jan 11 to 17",mi:"about 18",days:[
+["2027-01-11","Travel home. Rest.",""],
+["2027-01-12","Easy 4","4"],
+["2027-01-13","HIIT lift (full body)","",1],
+["2027-01-14","Easy 5 + 6 strides","5"],
+["2027-01-15","Rest",""],
+["2027-01-16","Long run: 9 easy, last 2 at 7:15","9"],
+["2027-01-17","Rest or easy bike",""]]},
+{n:"Week 5",t:"Build",r:"Jan 18 to 24",mi:"about 25",days:[
+["2027-01-18","HIIT lift (upper body and core)","",1],
+["2027-01-19","Intervals: 5 x 1 km at 6:10 to 6:15 pace (about 3:50 each) with 2 min jog","7"],
+["2027-01-20","HIIT lift (full body)","",1],
+["2027-01-21","Easy 5 + 6 strides","5"],
+["2027-01-22","Optional easy 3 to 4, or rest","0-4"],
+["2027-01-23","Long run: 12, 8 easy then 4 at 6:55 to 7:00","12"],
+["2027-01-24","Rest or easy bike",""]]},
+{n:"Week 6",t:"Peak",r:"Jan 25 to 31",mi:"about 30",days:[
+["2027-01-25","HIIT lift (upper body and core)","",1],
+["2027-01-26","Threshold: 2 x 2.5 mi at 6:40 to 6:45 with 3 min jog","8.5"],
+["2027-01-27","HIIT lift (full body)","",1],
+["2027-01-28","Easy 6 + 6 strides","6"],
+["2027-01-29","Optional easy 3 to 4, or rest","0-4"],
+["2027-01-30","<b>Key session.</b> 13: 5 easy, 3 x 2 mi at 6:50 with 1 mi easy between, 1 easy","13",0,1],
+["2027-01-31","Rest or easy bike",""]]},
+{n:"Week 7",t:"Sharpen",r:"Feb 1 to 7",mi:"about 25",days:[
+["2027-02-01","HIIT lift (upper body and core)","",1],
+["2027-02-02","Intervals: 4 x 1 mi at 6:15 to 6:20 with 2 min jog","7.5"],
+["2027-02-03","Last full HIIT lift, about 75% effort","",1],
+["2027-02-04","Easy 5 + 6 strides","5"],
+["2027-02-05","Rest",""],
+["2027-02-06","<b>Dress rehearsal.</b> 10: 3 easy, 6 at 6:50, 1 easy. Race shoes, kit and gel.","10",0,1],
+["2027-02-07","Rest or easy bike",""]]},
+{n:"Race week",t:"Taper",r:"Feb 8 to 14",mi:"about 14 + race",days:[
+["2027-02-08","Light HIIT, 20 min, upper body and core, no jumping","",1],
+["2027-02-09","Sharpener: 3 x 1 mi at 6:50 with 2 min jog","6"],
+["2027-02-10","Rest or 20 min easy bike",""],
+["2027-02-11","Easy 4 + 4 strides","4"],
+["2027-02-12","Rest",""],
+["2027-02-13","Shakeout: 2 to 3 easy + 3 strides","2-3"],
+["2027-02-14","<b>Race: Austin Half, 7 AM start.</b> Watch average 6:45 to 6:47.","13.1",0,1]]}
+];
+const P=[["Easy","8:30 to 9:15","Full sentences, could go for hours"],["Steady","7:15 to 7:30","Comfortable but focused"],["Half marathon goal","6:50","Hard but controlled, short phrases"],["Threshold","6:40 to 6:45","Comfortably hard, about 1 hour race effort"],["Interval","6:10 to 6:20","Hard, 5K to 10K effort"],["Strides","Fast and relaxed","About 20 sec, smooth, not a sprint"]];
+const $=i=>document.getElementById(i);
+const key=d=>{const x=new Date();return d||`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=s=>parse(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+let done={};try{done=JSON.parse(localStorage.getItem('sub130-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sub130-done',JSON.stringify(done))}catch(e){}};
+const today=key();
+const all=W.flatMap(w=>w.days);
+const cur=Math.max(0,W.findIndex(w=>w.days.some(d=>d[0]>=today)));
+const race=parse("2027-02-14"),days=Math.ceil((race-parse(today))/864e5);
+const runs=all.filter(d=>d[1]&&!d[3]&&d[2]&&d[2]!=="0-4");
+$('count').innerHTML=`<div><b>${Math.max(days,0)}</b>days to race</div><div><b>${W[cur].n.replace('Week ','W')}</b>${W[cur].t}</div><div><b id="pct"></b>sessions done</div>`;
+const t=all.find(d=>d[0]===today), nx=all.find(d=>d[0]>today);
+const tc=t?{l:'Today · '+fmt(t[0]),...t}:nx?{l:'Next up · '+fmt(nx[0]),...nx}:null;
+$('today').innerHTML=tc?`<small>${tc.l}</small><h2>${tc[1]}</h2><p>${tc[2]?`<span class="mi">${tc[2]} mi</span>`:''}</p>`:(today<all[0][0]?`<small>Plan starts</small><h2>Sat Dec 19: chill 9</h2>`:`<small>Done</small><h2>Race is in the books.</h2>`);
+const tabs=[...W.map((w,i)=>({id:'w'+i,l:w.n})),{id:'paces',l:'Paces'},{id:'rules',l:'HIIT and injury rules'},{id:'race',l:'Race day'}];
+const row=d=>{const id=d[0],cls=['day',!d[2]&&!d[3]?'rest':'',d[4]?'key':'',done[id]?'done':'',id===today?'now':''].join(' ');return `<label class="${cls}" data-id="${id}"><input type="checkbox" ${done[id]?'checked':''} aria-label="Done ${fmt(id)}"><div><div class="d">${fmt(id)}</div><div class="s">${d[1]}</div></div><div class="m">${d[2]?d[2]:d[3]?'HIIT':''}</div></label>`};
+const wk=(w,i)=>`<section id="v-w${i}" class="view"><h3>${w.n}: ${w.t}</h3><p class="wk">${w.r} · ${w.mi} miles</p><div class="bar"><i data-w="${i}"></i></div>${w.days.map(row).join('')}${w.note?`<p class="note">${w.note}</p>`:''}<p class="note">Workouts include a 1.5 to 2 mile warmup and 1 to 1.5 mile cooldown, counted in the miles.</p></section>`;
+const paces=`<section id="v-paces" class="view"><h3>Training paces</h3><p class="wk">Run by effort in heat, wind or hills. Easy pace is a ceiling, not a target.</p><table class="stack"><thead><tr><th>Effort</th><th>Pace / mi</th><th>Feel</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p[0]}</td><td><b>${p[1]}</b></td><td>${p[2]}</td></tr>`).join('')}</tbody></table></section>`;
+const rules=`<section id="v-rules" class="view"><h3>HIIT lifts</h3><ul><li><b>Monday, upper body and core:</b> the day before the workout, so legs stay light. Push-ups, rows, presses, planks, dead bugs.</li><li><b>Wednesday, full body:</b> leg work goes here. Rear-foot-elevated split squats, step-ups, RDLs or KB swings, glute bridges, band walks.</li><li><b>Calf raises every session:</b> 3 x 15 straight-knee and 3 x 15 bent-knee, slow on the way down.</li><li><b>Light plyos only.</b> Skip max-effort box jumps and burpee ladders.</li><li><b>Taper:</b> last full session Wed Feb 3; race week gets one short upper-body session.</li></ul><h3>Injury rules</h3><ol><li>Easy days stay at 8:30 or slower.</li><li>Never two hard days in a row. Leg-heavy HIIT counts as hard.</li><li>Soreness is fine. Sharp or localized pain, joint or bone pain, or a changed stride means stop and take 2 days off.</li><li>Missed days aren't made up. Lose a week to illness, repeat the previous week.</li><li>No workouts in your first 3 runs after the trip.</li><li>Retire trainers past about 400 miles. Save carbon shoes for workouts and race day.</li><li>Gel every 40 to 45 min on runs over 75 min. Sleep 7 to 8 hours.</li></ol></section>`;
+const raceV=`<section id="v-race" class="view"><h3>Race day plan</h3><p class="wk">Even 6:50 effort, finish around 1:29:30.</p><table class="stack"><thead><tr><th>Stretch</th><th>Pace</th><th>Focus</th></tr></thead><tbody><tr><td>Miles 1 to 3</td><td><b>6:55 to 7:00</b></td><td>Let the crowd go</td></tr><tr><td>Miles 4 to 10</td><td><b>6:45 to 6:50</b></td><td>Run hills by effort</td></tr><tr><td>Miles 11 to 13.1</td><td><b>All in</b></td><td>Where the pace work pays off</td></tr></tbody></table><ul><li>GPS reads long, so aim for a <b>6:45 to 6:47 watch average</b>.</li><li>Gel 15 min before the start and around mile 6, the same one you practiced Feb 6.</li><li>Normal carb-heavy dinner. Breakfast 2.5 to 3 hours before the 7 AM start.</li></ul></section>`;
+$('views').innerHTML=W.map(wk).join('')+paces+rules+raceV;
+$('nav').innerHTML=tabs.map(x=>`<button data-v="${x.id}" aria-pressed="false">${x.l}</button>`).join('');
+const show=id=>{document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!=='v-'+id));document.querySelectorAll('nav button').forEach(b=>{const on=b.dataset.v===id;b.setAttribute('aria-pressed',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});try{localStorage.setItem('sub130-tab',id)}catch(e){}};
+const prog=()=>{W.forEach((w,i)=>{const c=w.days.filter(d=>d[2]||d[3]),n=c.filter(d=>done[d[0]]).length;const el=document.querySelector(`[data-w="${i}"]`);if(el)el.style.width=(c.length?n/c.length*100:0)+'%'});const c=all.filter(d=>d[2]||d[3]);$('pct').textContent=c.filter(d=>done[d[0]]).length+'/'+c.length};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+$('views').addEventListener('change',e=>{const l=e.target.closest('.day');if(!l)return;const id=l.dataset.id;if(e.target.checked)done[id]=1;else delete done[id];l.classList.toggle('done',e.target.checked);save();prog()});
+const h=location.hash.slice(1);
+show(tabs.some(x=>x.id===h)?h:'w'+cur);prog();
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(tabs.some(x=>x.id===h))show(h)});
+}
+</script>
+</body>
+</html>
